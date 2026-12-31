@@ -1,7 +1,7 @@
-// JS - SignalCraft - English Version - 15 Languages
+// JS - SignalCraft - Full Version - English - 15 Languages
 const SERVER = "https://js-admin.onrender.com";
 
-// ===== LANGUAGES - 15 Languages - Default English =====
+// ===== LANGUAGES - 15 - Default English =====
 const LANGS = {
   en:{tagline:"Learn, Code, Build Your Career",login:"Login",new:"New?",create:"Create Account",guest:"Continue as Guest",post:"Post"},
   bn:{tagline:"শিখো, কোড করো, ক্যারিয়ার বানাও",login:"লগইন",new:"নতুন?",create:"অ্যাকাউন্ট খোলো",guest:"গেস্ট হিসাবে দেখো",post:"পোস্ট"},
@@ -22,13 +22,8 @@ const LANGS = {
 function changeLang(code){
   localStorage.setItem('js_lang', code);
   let t = LANGS[code] || LANGS.en;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    let k = el.getAttribute('data-i18n');
-    if(t[k]) el.innerText = t[k];
-  });
-  // Post button + placeholders English / selected language
-  let postBtn = document.querySelector('.post-now');
-  if(postBtn) postBtn.innerText = '📤 ' + t.post;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ let k=el.getAttribute('data-i18n'); if(t[k]) el.innerText=t[k]; });
+  let pb=document.querySelector('.post-now'); if(pb) pb.innerText='📤 '+t.post;
 }
 
 // ===== TABS =====
@@ -40,8 +35,8 @@ function checkLogin(){
   let user=localStorage.getItem('js_user'); let s=document.getElementById('loginScreen'); if(!s) return;
   if(user){ s.style.display='none'; try{ let u=JSON.parse(user); let pn=document.querySelector('#tab-profile h3'); if(pn&&u.name) pn.innerText=u.name+' - JS'; }catch(e){} }
   else s.style.display='flex';
-  let savedLang=localStorage.getItem('js_lang')||'en';
-  let sel=document.getElementById('langSelect'); if(sel) sel.value=savedLang; changeLang(savedLang);
+  let lang=localStorage.getItem('js_lang')||'en'; let sel=document.getElementById('langSelect'); if(sel) sel.value=lang; changeLang(lang);
+  loadProfilePic();
 }
 function doLogin(){
   let name=document.getElementById('loginName').value.trim(); let pass=document.getElementById('loginPass').value.trim(); let msg=document.getElementById('loginMsg');
@@ -91,15 +86,27 @@ function doSearch(q){
 }
 function goToResult(tab){ closeSearch(); showTab(tab); }
 
-// ===== POST / FEED =====
+// ===== POST / FEED / EXTRA ACTIONS =====
 function like(btn){ let s=btn.querySelector('span'); if(s) s.innerText=parseInt(s.innerText||'0')+1; btn.style.color="#ff3b30"; }
 function toggleComments(btn){ let c=btn.closest('.feed').querySelector('.comments'); if(c) c.classList.toggle('hidden'); }
 function addComment(e,input){ if(e.key==='Enter'&&input.value){ let d=document.createElement('div'); d.className='cm'; d.innerHTML='<b>you:</b> '+input.value; input.parentNode.insertBefore(d,input); input.value=""; } }
-function sharePost(){ let ok=document.createElement('div'); ok.innerText='Link copied! Shared!'; ok.style.cssText='background:#00e676;color:#000;padding:8px;border-radius:10px;text-align:center;margin:8px'; document.getElementById('feedArea').prepend(ok); setTimeout(()=>ok.remove(),2000); }
+function sharePost(){ showToast('Link copied! Shared!'); }
 function savePost(btn){ btn.innerText="✅ Saved"; let sl=document.getElementById('savedList'); if(sl) sl.innerText="✅ 1 Post Saved!"; }
-function copyCode(){ let ok=document.createElement('div'); ok.innerText='Code copied!'; ok.style.cssText='background:#00e676;color:#000;padding:6px;border-radius:8px;text-align:center'; document.body.appendChild(ok); setTimeout(()=>ok.remove(),1500); }
+function copyCode(){ showToast('Code copied!'); }
 function runCode(){ let o=document.querySelector('.out'); if(o) o.innerText='✅ Output: Found at index 7'; }
 function runMyCode(){ let c=document.getElementById('editor'); let o=document.getElementById('myOut'); if(c&&o) o.innerText='✅ Output: '+c.value.substring(0,80)+'...'; }
+function joinGroup(b){ b.innerText='✅ Joined!'; b.style.background='#999'; }
+function buyNow(b){ b.innerText='✅ Ordered!'; showToast('Order placed!'); }
+function applyJob(b){ b.innerText='✅ Applied!'; showToast('Application sent!'); }
+function joinChallenge(b){ b.innerText='✅ Joined Challenge!'; }
+function startLearn(b){ b.innerText='▶️ Learning...'; showToast('Lesson started!'); }
+function joinEvent(b){ b.innerText='✅ Interested!'; }
+function showToast(msg){
+  let t=document.createElement('div'); t.innerText=msg; t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#00e676;color:#000;padding:10px 18px;border-radius:20px;font-weight:bold;z-index:999';
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2000);
+}
+
+// ===== PHOTO / VIDEO UPLOAD =====
 let selectedFileURL='';
 function previewFile(e){
   let file=e.target.files[0]; if(!file) return;
@@ -117,17 +124,53 @@ function publishPost(){
   let media='';
   if(selectedFileURL){ if(selectedFileURL.startsWith('data:video')) media='<video src="'+selectedFileURL+'" controls style="width:100%;border-radius:10px;margin:8px 0"></video>'; else media='<img src="'+selectedFileURL+'" style="width:100%;border-radius:10px;margin:8px 0">'; }
   let d=document.createElement('div'); d.className='feed';
-  d.innerHTML='<div class="fh"><img src="https://i.pravatar.cc/80?img=12" class="av"><div><b>Zakir Hussain</b><small>Just now • 🌍</small></div></div><p>'+v+'</p>'+media+'<div class="fa"><button>❤️ 0</button><button>💬 0</button><button>🔗 Share</button></div>';
+  let pic=localStorage.getItem('js_profile_pic')||'https://i.pravatar.cc/80?img=12';
+  d.innerHTML='<div class="fh"><img src="'+pic+'" class="av"><div><b>Zakir Hussain</b><small>Just now • 🌍</small></div></div><p>'+v+'</p>'+media+'<div class="fa"><button>❤️ 0</button><button>💬 0</button><button>🔗 Share</button></div>';
   let mp=document.getElementById('myPosts'); if(mp) mp.prepend(d);
   inp.value=""; document.getElementById('filePreview').innerHTML=''; selectedFileURL='';
-  let ok=document.createElement('div'); ok.innerText='✅ Posted!'; ok.style.cssText='background:#00e676;color:#000;padding:8px;border-radius:10px;text-align:center;margin:8px'; mp.prepend(ok); setTimeout(()=>ok.remove(),2500);
+  showToast('✅ Posted!');
 }
 function addPost(t){ let inp=document.getElementById('postInput'); if(inp) inp.placeholder='You are posting '+t+'...'; }
 function acceptFriend(b){ b.innerText="✅ Friends!"; }
-function viewStory(n){ let ok=document.createElement('div'); ok.innerText='Viewing '+n+' Story...'; ok.style.cssText='background:#00e676;color:#000;padding:8px;border-radius:10px;text-align:center;margin:8px'; document.getElementById('feedArea').prepend(ok); setTimeout(()=>ok.remove(),2000); }
+function viewStory(n){ showToast('Viewing '+n+' Story...'); }
 function editProfile(){ let n=prompt("New Name:", "Zakir Hussain"); if(n){ let pn=document.querySelector('#tab-profile h3'); if(pn) pn.innerText=n+' - JS'; } }
 function changeColor(c){ document.querySelectorAll('.run,.card button').forEach(b=>b.style.background=c); }
 function moveMenu(v){ let nav=document.getElementById('bottomNav'); if(!nav) return; if(v==='top') nav.classList.add('top'); else nav.classList.remove('top'); }
+function toggleTheme(){ document.body.style.background=document.body.style.background==='rgb(255,255,255)'?'#0f1419':'#fff'; document.body.style.color=document.body.style.color==='rgb(0,0,0)'?'#fff':'#000'; }
+function toggleNoti(b){ b.innerText=b.innerText==='ON'?'OFF':'ON'; }
+
+// ===== PROFILE PHOTO + COVER =====
+function changeProfilePic(e){
+  let file=e.target.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=function(ev){
+    let url=ev.target.result;
+    let big=document.getElementById('myProfilePic'); if(big) big.src=url;
+    let top=document.getElementById('topProfilePic'); if(top) top.src=url;
+    let home=document.getElementById('homeProfilePic'); if(home) home.src=url;
+    localStorage.setItem('js_profile_pic', url);
+    showToast('✅ Profile photo changed!');
+  };
+  reader.readAsDataURL(file);
+}
+function changeCover(e){
+  let file=e.target.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=function(ev){
+    document.getElementById('coverImg').src=ev.target.result;
+    localStorage.setItem('js_cover_pic', ev.target.result);
+    showToast('✅ Cover photo changed!');
+  };
+  reader.readAsDataURL(file);
+}
+function loadProfilePic(){
+  let saved=localStorage.getItem('js_profile_pic'); if(saved){
+    let big=document.getElementById('myProfilePic'); if(big) big.src=saved;
+    let top=document.getElementById('topProfilePic'); if(top) top.src=saved;
+    let home=document.getElementById('homeProfilePic'); if(home) home.src=saved;
+  }
+  let cover=localStorage.getItem('js_cover_pic'); if(cover){ let c=document.getElementById('coverImg'); if(c) c.src=cover; }
+}
 
 // ===== MESSENGER =====
 function openMessenger(){ let m=document.getElementById('messenger'); if(m) m.classList.remove('hidden'); }
