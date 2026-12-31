@@ -1,39 +1,37 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JS - SignalCraft Programming Platform</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS - SignalCraft</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.json"></head>
 <body>
 
 <!-- LOGIN SCREEN -->
 <div id="loginScreen" class="login-screen">
-<div class="login-box">
-<div class="js-logo big">JS</div>
-<h2>Signal<b style="color:#00e676">Craft</b></h2>
-<p>Programming Platform - শিখো, কোড করো, চাকরি নাও!</p>
-<div id="loginForm">
-<input id="loginName" placeholder="👤 Username - Demo: zakir">
-<input id="loginPass" type="password" placeholder="🔒 Password - Demo: 1234">
-<button class="login-btn" onclick="doLogin()">🔓 Login করো</button>
-<p class="or">— নতুন? —</p>
-<button class="signup-btn" onclick="showSignup()">✨ নতুন Account খোলো</button>
-<button class="guest-btn" onclick="guestLogin()">👀 Guest হিসাবে দেখো</button>
-</div>
-<div id="signupForm" class="hidden">
-<input id="suName" placeholder="👤 পুরা নাম - Zakir Hussain">
-<input id="suUser" placeholder="@ Username - zakir">
-<input id="suPass" type="password" placeholder="🔒 Password বানাও">
-<select id="suSkill"><option>🐍 Python</option><option>⚛️ React</option><option>🌐 HTML/CSS</option><option>💻 JavaScript</option></select>
-<button class="login-btn" onclick="doSignup()">✅ Account বানাও</button>
-<button class="guest-btn" onclick="showLogin()">← Login এ ফিরে যাও</button>
-</div>
-<p id="loginMsg" class="login-msg"></p>
-<p class="login-note">✅ Firebase ছাড়া! ডাটা তোমার ফোনে + JS সার্ভারে!</p>
-</div></div>
-
-<!-- SEARCH OVERLAY -->
-<div id="searchOverlay" class="search-overlay hidden">
-<div class="search-top"><span>🔍</span><input id="realSearch" placeholder="Search - মানুষ, কোড, Jobs, Learn..." onkeyup="doSearch(this.value)"><button onclick="closeSearch()">✖</button></div>
-<div class="search-tabs"><button class="active" onclick="filterSearch('all',this)">All</button><button onclick="filterSearch('people',this)">👥 People</button><button onclick="filterSearch('code',this)">💻 Code</button><button onclick="filterSearch('jobs',this)">💼 Jobs</button><button onclick="filterSearch('learn',this)">🎓 Learn</button></div>
-<div id="searchResults"><p class="search-hint">👆 উপরে লিখো - <b onclick="quickSearch('maya')">maya</b> • <b onclick="quickSearch('python')">python</b> • <b onclick="quickSearch('jobs')">jobs</b> • <b onclick="quickSearch('react')">react</b></p></div>
+  <div class="login-box">
+    <div class="js-logo big">JS</div>
+    <h2>Signal<b style="color:#00e676">Craft</b></h2>
+    <p data-i18n="tagline">Learn, Code, Build Your Career</p>
+    <div id="loginForm">
+      <input id="loginName" placeholder="Username">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button class="login-btn" onclick="doLogin()">🔓 <span data-i18n="login">Login</span></button>
+      <p class="or">— <span data-i18n="new">New?</span> —</p>
+      <button class="signup-btn" onclick="showSignup()">✨ <span data-i18n="create">Create Account</span></button>
+      <br><br>
+      <button class="guest-btn" onclick="guestLogin()">👀 <span data-i18n="guest">Continue as Guest</span></button>
+      <!-- 15 LANGUAGES -->
+      <select id="langSelect" onchange="changeLang(this.value)" class="lang-select">
+        <option value="en">🌍 English</option><option value="bn">🇧🇩 Bangla</option><option value="hi">🇮🇳 Hindi</option><option value="ur">🇵🇰 Urdu</option><option value="es">🇪🇸 Spanish</option><option value="fr">🇫🇷 French</option><option value="de">🇩🇪 German</option><option value="ar">🇸🇦 Arabic</option><option value="zh">🇨🇳 Chinese</option><option value="ja">🇯🇵 Japanese</option><option value="ko">🇰🇷 Korean</option><option value="pt">🇧🇷 Portuguese</option><option value="ru">🇷🇺 Russian</option><option value="tr">🇹🇷 Turkish</option><option value="id">🇮🇩 Indonesian</option>
+      </select>
+    </div>
+    <div id="signupForm" class="hidden">
+      <input id="suName" placeholder="Full Name">
+      <input id="suUser" placeholder="Username">
+      <input id="suPass" type="password" placeholder="Create Password">
+      <select id="suSkill"><option>Python</option><option>React</option><option>HTML / CSS</option><option>JavaScript</option></select>
+      <button class="login-btn" onclick="doSignup()">✅ <span data-i18n="create">Create Account</span></button>
+      <button class="guest-btn" onclick="showLogin()">← Back to Login</button>
+    </div>
+    <p id="loginMsg" class="login-msg"></p>
+  </div>
 </div>
 
 <!-- TOPBAR -->
@@ -42,88 +40,73 @@
 <div class="top-icons">
 <button onclick="openSearch()">🔍</button>
 <button onclick="openMessenger()">💬<b class="badge">3</b></button>
-<button onclick="showTab('noti',this)">🔔<b class="badge">5</b></button>
-<button onclick="showTab('profile',this)">👤</button>
+<button onclick="showTab('noti')">🔔<b class="badge">5</b></button>
+<button onclick="showTab('profile')">👤</button>
 <button onclick="toggleMenu()">☰</button>
 </div></header>
 
+<!-- SEARCH OVERLAY -->
+<div id="searchOverlay" class="search-overlay hidden">
+  <div class="search-top"><span>🔍</span><input id="realSearch" placeholder="Search people, code, jobs..." onkeyup="doSearch(this.value)"><button onclick="closeSearch()">✖</button></div>
+  <div class="search-tabs"><button class="active" onclick="filterSearch('all',this)">All</button><button onclick="filterSearch('people',this)">People</button><button onclick="filterSearch('code',this)">Code</button><button onclick="filterSearch('jobs',this)">Jobs</button><button onclick="filterSearch('learn',this)">Learn</button></div>
+  <div id="searchResults"></div>
+</div>
+
 <!-- SIDE MENU -->
 <div id="sideMenu" class="side-menu hidden">
-<button onclick="showTab('home')">🏠 Home</button>
-<button onclick="showTab('profile')">👤 Profile</button>
-<button onclick="showTab('friends')">👥 Friends</button>
-<button onclick="showTab('groups')">👨‍👩‍👧‍👦 Groups</button>
-<button onclick="showTab('watch')">📹 Watch / Reels</button>
-<button onclick="showTab('market')">🛍️ Marketplace</button>
-<button onclick="showTab('jobs')">💼 Jobs</button>
-<button onclick="showTab('saved')">🔖 Saved</button>
-<button onclick="showTab('events')">📅 Events</button>
-<button onclick="showTab('memories')">🕰️ Memories</button>
-<button onclick="showTab('settings')">⚙️ Settings</button>
-<button onclick="doLogout()">🚪 Logout</button>
+<button onclick="showTab('home')">🏠 Home</button><button onclick="showTab('profile')">👤 Profile</button><button onclick="showTab('friends')">👥 Friends</button><button onclick="showTab('groups')">👨‍👩‍👧‍👦 Groups</button><button onclick="showTab('watch')">📹 Watch / Reels</button><button onclick="showTab('market')">🛍️ Marketplace</button><button onclick="showTab('jobs')">💼 Jobs</button><button onclick="showTab('saved')">🔖 Saved</button><button onclick="showTab('events')">📅 Events</button><button onclick="showTab('memories')">🕰️ Memories</button><button onclick="showTab('settings')">⚙️ Settings</button><button onclick="logout()">🚪 Logout</button>
 </div>
 
 <main>
-<!-- HOME -->
 <div id="tab-home" class="tab active">
 <div class="post-box">
-<div class="post-top"><img src="https://i.pravatar.cc/80?img=12" class="av"><input id="postInput" placeholder="What's on your code? আজকে কি কোড লিখলা?"><button>&lt;/&gt;</button></div>
-<div class="post-btns"><button onclick="setPostType('Photo')">🖼️ Photo / Video</button><button onclick="setPostType('Code')">&lt;/&gt; Code</button><button onclick="setPostType('Live')">📹 Live</button><button onclick="setPostType('Feeling')">😊 Feeling</button></div>
-<button class="post-now" onclick="publishPost()">📤 Post করো</button>
+<div class="post-top"><img src="https://i.pravatar.cc/80?img=12" class="av"><input id="postInput" placeholder="What's on your code?"><button>&lt;/&gt;</button></div>
+<div class="post-btns">
+<button onclick="document.getElementById('fileInput').click()">🖼️ Photo / Video</button>
+<button onclick="addPost('code')">&lt;/&gt; Code</button><button onclick="addPost('live')">📹 Live</button><button onclick="addPost('feeling')">😊 Feeling</button>
+</div>
+<input type="file" id="fileInput" accept="image/*,video/*" style="display:none" onchange="previewFile(event)">
+<div id="filePreview"></div>
+<button class="post-now" onclick="publishPost()">📤 Post</button>
 <div id="myPosts"></div>
 </div>
 <div class="stories">
-<div class="story" onclick="addStory()"><img src="https://i.pravatar.cc/100?img=12"><span class="plus">+</span><p>Your Story</p></div>
-<div class="story" onclick="viewStory('maya.codes')"><img src="https://i.pravatar.cc/100?img=47"><span class="ctag">def</span><p>maya.codes</p></div>
-<div class="story" onclick="viewStory('dev_kaito')"><img src="https://i.pravatar.cc/100?img=13"><span class="ctag">git commit</span><p>dev_kaito</p></div>
-<div class="story" onclick="viewStory('sara.builds')"><img src="https://i.pravatar.cc/100?img=32"><span class="ctag">API 99%</span><p>sara.builds</p></div>
-<div class="story" onclick="viewStory('alex')"><img src="https://i.pravatar.cc/100?img=68"><span class="ctag">React</span><p>alex</p></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=12"><span class="plus">+</span><p>Your Story</p></div>
+<div class="story" onclick="viewStory('maya')"><img src="https://i.pravatar.cc/100?img=47"><span class="ctag">def</span><p>maya.codes</p></div>
+<div class="story" onclick="viewStory('kaito')"><img src="https://i.pravatar.cc/100?img=13"><span class="ctag">git commit</span><p>dev_kaito</p></div>
+<div class="story"><img src="https://i.pravatar.cc/100?img=32"><span class="ctag">API 99%</span><p>sara.builds</p></div>
 </div>
 <div id="feedArea">
-<div class="feed"><div class="fh"><img src="https://i.pravatar.cc/80?img=47" class="av"><div><b>maya.codes ✅</b><small>Python • 2h • 🌍</small></div><span onclick="postMenu()">...</span></div>
-<p>Binary Search 10M+ records in O(log n) 🚀 <span class="gr">#python #algorithms</span></p>
+<div class="feed"><div class="fh"><img src="https://i.pravatar.cc/80?img=47" class="av"><div><b>maya.codes ✅</b><small>Python • 2h • 🌍</small></div><span>...</span></div>
+<p>Binary Search 10M+ records in O(log n) 🚀 <span class="gr">#python</span></p>
 <div class="code-card"><div class="ch"><span>🐍 binary_search.py</span><button onclick="copyCode()">📋 Copy</button></div><pre>def binary_search(arr, target):
     lo, hi = 0, len(arr)-1
     while lo <= hi:
         mid = (lo+hi)//2
         if arr[mid]==target: return mid
-        elif arr[mid]<target: lo=mid+1
-        else: hi=mid-1
-    return -1</pre><div class="cf"><button class="run" onclick="runCode(this)">▶ Run</button><small>⚡ 0.03s • Python 3.12</small></div><div class="out">✅ Output: Found at index 7</div></div>
+    return -1</pre><div class="cf"><button class="run" onclick="runCode()">▶ Run</button><small>⚡ 0.03s</small></div><div class="out">✅ Output: Found at index 7</div></div>
 <div class="fa"><button onclick="like(this)">❤️ <span>248</span></button><button onclick="toggleComments(this)">💬 36</button><button onclick="sharePost()">🔗 Share</button><button onclick="savePost(this)">🔖 Save</button></div>
-<div class="comments hidden"><div class="cm"><b>dev_kaito:</b> Nice clean code! 🔥</div><input placeholder="Comment লিখো... Enter চাপ দাও" onkeypress="addComment(event,this)"></div></div>
-<div class="feed"><div class="fh"><img src="https://i.pravatar.cc/80?img=13" class="av"><div><b>dev_kaito</b><small>React • 5h</small></div><span>...</span></div>
-<p>Portfolio বানাইলাম Next.js + Tailwind দিয়ে! ⚡ <span class="gr">#react</span></p><img src="https://picsum.photos/600/300" class="feed-img">
-<div class="fa"><button onclick="like(this)">❤️ <span>189</span></button><button onclick="toggleComments(this)">💬 22</button><button onclick="sharePost()">🔗 Share</button><button onclick="savePost(this)">🔖 Save</button></div>
-<div class="comments hidden"><input placeholder="Comment লিখো..." onkeypress="addComment(event,this)"></div></div>
-</div></div>
+<div class="comments hidden"><div class="cm"><b>dev_kaito:</b> Nice clean code! 🔥</div><input placeholder="Write a comment..." onkeypress="addComment(event,this)"></div></div>
+</div>
+</div>
 
-<!-- FRIENDS -->
-<div id="tab-friends" class="tab"><h2>👥 Friends</h2><div class="friend-card"><img src="https://i.pravatar.cc/80?img=32" class="av"><b>sara.builds</b><button onclick="acceptFriend(this)">✅ Accept</button><button onclick="this.innerText='❌ Deleted'">❌ Delete</button></div><div class="friend-card"><img src="https://i.pravatar.cc/80?img=68" class="av"><b>alex_inprod</b><button onclick="this.innerText='✅ Request Sent!'">➕ Add Friend</button></div></div>
-<!-- GROUPS -->
-<div id="tab-groups" class="tab"><h2>👨‍👩‍👧‍👦 Groups</h2><div class="card">🐍 <b>Python Bangladesh</b> - 12K Members <button onclick="joinGroup(this)">Join</button></div><div class="card">⚛️ <b>React Developers BD</b> - 8K Members <button onclick="joinGroup(this)">Join</button></div></div>
-<!-- WATCH -->
-<div id="tab-watch" class="tab"><h2>📹 Watch / Reels</h2><div class="card">🎥 Python in 60 Sec<br><video controls width="100%" src="https://www.w3schools.com/html/mov_bbb.mp4"></video><br><button onclick="like(this)">❤️ <span>1200</span></button> <button>💬 89</button></div></div>
-<!-- MARKET -->
-<div id="tab-market" class="tab"><h2>🛍️ Marketplace</h2><div class="card">💻 Laptop - 45,000 টাকা <button onclick="buyNow('Laptop')">Buy - bKash</button></div><div class="card">⌨️ Keyboard - 2,500 টাকা <button onclick="buyNow('Keyboard')">Buy</button></div></div>
-<!-- JOBS -->
-<div id="tab-jobs" class="tab"><h2>💼 Jobs</h2><div class="card">💼 Junior Python Dev - 30K - Dhaka <button onclick="applyJob('Python Dev')">Apply</button></div><div class="card">💼 React Dev - 45K - Remote <button onclick="applyJob('React Dev')">Apply</button></div></div>
-<!-- CODE -->
-<div id="tab-code" class="tab"><h2>💻 Code Editor</h2><select id="lang"><option>Python</option><option>JavaScript</option><option>HTML</option></select><textarea id="editor" rows="10">print("Hello JS - SignalCraft!")</textarea><button class="run big" onclick="runMyCode()">▶ Run Code</button><div id="myOut" class="out">Output এখানে আসবে...</div><h3>🏆 Challenge</h3><div class="card">১০ লাইনে Calculator বানাও! <button onclick="joinChallenge()">Join Challenge</button></div></div>
-<!-- LEARN -->
-<div id="tab-learn" class="tab"><h2>🎓 Learn</h2><div class="card">🐍 Python ১ দিনে - ১০ Lesson <button onclick="startLearn('Python')">শুরু করো →</button></div><div class="card">🌐 HTML + CSS - ৮ Lesson <button onclick="startLearn('HTML')">শুরু করো →</button></div><div class="card">⚡ JavaScript - ১২ Lesson <button onclick="startLearn('JS')">শুরু করো →</button></div></div>
-<!-- SAVED -->
-<div id="tab-saved" class="tab"><h2>🔖 Saved</h2><p id="savedList">এখনো কিছু Save করো নাই!</p></div>
-<!-- EVENTS -->
-<div id="tab-events" class="tab"><h2>📅 Events</h2><div class="card">🎉 JS Hackathon - ১০ জানুয়ারি - Online <button onclick="this.innerText='✅ Interested!'">Interested</button></div></div>
-<!-- MEMORIES -->
-<div id="tab-memories" class="tab"><h2>🕰️ Memories</h2><p>১ বছর আগে - তুমি প্রথম Python কোড লিখছিলা! 🎉</p></div>
-<!-- NOTI -->
-<div id="tab-noti" class="tab"><h2>🔔 Notifications</h2><p>❤️ dev_kaito তোমার কোডে Like দিছে</p><p>👥 sara তোমাকে Friend Request পাঠাইছে</p><p>💬 maya তোমার পোস্টে Comment করছে</p></div>
-<!-- PROFILE -->
-<div id="tab-profile" class="tab"><h2>👤 Profile</h2><img src="https://i.pravatar.cc/100?img=12" class="av-lg"><h3 id="profileName">Zakir Hussain - JS</h3><p>@zakir • Founder - JS SignalCraft</p><p>🏆 Level 5 | 🔥 12 দিন Streak | 💻 48 Code</p><button onclick="editProfile()">✏️ Edit Profile</button> <button onclick="showTab('saved')">🔖 Saved</button><h3>My Posts</h3><div id="profilePosts">আমার পোস্ট এখানে আসবে...</div></div>
-<!-- SETTINGS -->
-<div id="tab-settings" class="tab"><h2>⚙️ Settings</h2><div class="card">🎨 রং: <input type="color" id="colorPick" value="#00e676" onchange="changeColor(this.value)"><br><br>Menu কোথায়? <select onchange="moveMenu(this.value)"><option value="bottom">নিচে</option><option value="top">উপরে</option></select><br><br><button onclick="toggleTheme()">🌙 Dark / Light</button><br><br><button onclick="doLogout()">🚪 Logout</button></div></div>
+<div id="tab-friends" class="tab"><h2>👥 Friends</h2><div class="friend-card"><img src="https://i.pravatar.cc/80?img=32" class="av"><b>sara.builds</b><button onclick="acceptFriend(this)">✅ Accept</button><button>❌ Delete</button></div></div>
+<div id="tab-groups" class="tab"><h2>👨‍👩‍👧‍👦 Groups</h2><div class="card">🐍 <b>Python Bangladesh</b> - 12K Members <button>Join</button></div><div class="card">⚛️ <b>React Developers</b> - 8K Members <button>Join</button></div></div>
+<div id="tab-watch" class="tab"><h2>📹 Watch / Reels</h2><div class="card">🎥 Python in 60 Sec<br><video controls width="100%" src="https://www.w3schools.com/html/mov_bbb.mp4"></video><button>❤️ 1.2K</button></div></div>
+<div id="tab-market" class="tab"><h2>🛍️ Marketplace</h2><div class="card">💻 Laptop - $450 <button>Buy Now</button></div><div class="card">⌨️ Keyboard - $25 <button>Buy Now</button></div></div>
+<div id="tab-jobs" class="tab"><h2>💼 Jobs</h2><div class="card">💼 Junior Python Dev - Dhaka <button>Apply</button></div><div class="card">💼 React Dev - Remote <button>Apply</button></div></div>
+<div id="tab-code" class="tab"><h2>💻 Code Editor</h2><select id="lang"><option>Python</option><option>JavaScript</option><option>HTML</option></select><textarea id="editor" rows="10">print("Hello JS!")</textarea><button class="run big" onclick="runMyCode()">▶ Run</button><div id="myOut" class="out">Output...</div></div>
+<div id="tab-learn" class="tab"><h2>🎓 Learn</h2><div class="card">🐍 Python in 1 Day <button>Start →</button></div><div class="card">🌐 HTML + CSS <button>Start →</button></div><div class="card">⚡ JavaScript - React Basics <button>Start →</button></div></div>
+<div id="tab-saved" class="tab"><h2>🔖 Saved</h2><p id="savedList">Nothing saved yet!</p></div>
+<div id="tab-events" class="tab"><h2>📅 Events</h2><div class="card">🎉 JS Hackathon - Online <button>Interested</button></div></div>
+<div id="tab-memories" class="tab"><h2>🕰️ Memories</h2><p>1 year ago - You wrote your first Python code!</p></div>
+<div id="tab-noti" class="tab"><h2>🔔 Notifications</h2><p>❤️ dev_kaito liked your code</p><p>👥 sara sent you a friend request</p></div>
+<div id="tab-profile" class="tab"><h2>👤 Profile</h2><img src="https://i.pravatar.cc/100?img=12" class="av-lg"><h3>Zakir Hussain - JS</h3><p>@zakir • Founder - JS SignalCraft</p><p>🏆 Level 5 | 🔥 12 Day Streak | 💻 48 Codes</p><button onclick="editProfile()">✏️ Edit Profile</button></div>
+<div id="tab-settings" class="tab"><h2>⚙️ Settings</h2>
+<label>🎨 Theme Color: <input type="color" value="#00e676" onchange="changeColor(this.value)"></label><br><br>
+<label>Menu Position: <select onchange="moveMenu(this.value)"><option value="bottom">Bottom</option><option value="top">Top</option></select></label><br><br>
+<label>🌍 Language: <select onchange="changeLang(this.value)"><option value="en">English</option><option value="bn">Bangla</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="pt">Portuguese</option><option value="ru">Russian</option><option value="tr">Turkish</option><option value="id">Indonesian</option></select></label>
+</div>
 </main>
 
 <!-- MESSENGER - TERMINAL -->
@@ -131,16 +114,23 @@
 <div class="msg-head"><span>JS TERMINAL - Messenger</span><button onclick="closeMessenger()">✖</button></div>
 <div class="msg-body">
 <div class="msg-list">
-<div class="msg-user active" onclick="openChat('maya')">🟢 maya.codes <button class="call-btn" onclick="event.stopPropagation();audioCall('maya')">📞 Audio</button></div>
-<div class="msg-user" onclick="openChat('kaito')">🟢 dev_kaito <button class="call-btn" onclick="event.stopPropagation();audioCall('kaito')">📞 Audio</button></div>
-<div class="msg-user" onclick="openChat('sara')">⚫ sara.builds <button class="call-btn" onclick="event.stopPropagation();audioCall('sara')">📞 Audio</button></div>
+<div class="msg-user active" onclick="openChat('maya')">🟢 maya.codes <button class="call-btn" onclick="audioCall('maya')">📞 Audio</button></div>
+<div class="msg-user" onclick="openChat('kaito')">🟢 dev_kaito <button class="call-btn" onclick="audioCall('kaito')">📞 Audio</button></div>
+<div class="msg-user" onclick="openChat('sara')">⚫ sara.builds <button class="call-btn" onclick="audioCall('sara')">📞 Audio</button></div>
 </div>
-<div class="chat-area"><div class="terminal" id="terminalBox"><div class="term-line"><span class="term-user">maya@js:~$</span> hi, code ta dekhso?</div><div class="term-line"><span class="term-me">you@js:~$</span> ha, khub sundor hoise!</div><div id="chatMsgs"></div><div class="term-input-line"><span>you@js:~$</span><input id="chatInput" placeholder="type message... Enter" onkeypress="sendMsg(event)"></div></div>
-<div class="chat-btns"><button onclick="audioCall('maya')">📞 Audio Call - Voice Only</button><button onclick="sendCodeSnippet()">&lt;/&gt; Code পাঠাও</button></div>
-<div id="callBox" class="call-box hidden">📞 Audio Call চলতেছে... <span id="callTimer">00:00</span><br><button onclick="endCall()">🔴 End</button> <button onclick="muteCall()">🎤 Mute</button><br><small>⚠️ Video Call নাই - শুধু Audio!</small></div>
-</div></div></div>
+<div class="chat-area">
+<div class="terminal">
+<div class="term-line"><span class="term-user">maya@js:~$</span> hi, did you see my code?</div>
+<div class="term-line"><span class="term-me">you@js:~$</span> yes, awesome!</div>
+<div id="chatMsgs"></div>
+<div class="term-input-line"><span>you@js:~$</span><input id="chatInput" placeholder="Type message... press Enter" onkeypress="sendMsg(event)"></div>
+</div>
+<div class="chat-btns"><button onclick="audioCall('maya')">📞 Audio Call - Voice Only</button><button onclick="sendCodeSnippet()">&lt;/&gt; Send Code</button></div>
+<div id="callBox" class="call-box hidden"></div>
+</div>
+</div>
+</div>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav" id="bottomNav">
 <button class="active" onclick="showTab('home',this)">🏠<span>Home</span></button>
 <button onclick="showTab('code',this)">&lt;/&gt;<span>Code</span></button>
