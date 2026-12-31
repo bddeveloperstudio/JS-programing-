@@ -1,0 +1,9 @@
+{
+  "name": "JS - SignalCraft Programming Platform",
+  "short_name": "JS SignalCraft",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#00e676",
+  "icons": [{"src": "https://i.pravatar.cc/192","sizes": "192x192","type": "image/png"}]
+}
